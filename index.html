@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinedu Samuel Obilonu | Digital Strategist & Marketing Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c9a962;
+            --secondary: #f5f5f0;
+            --text-dark: #2d2d2d;
+            --text-light: #666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--secondary);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        
+        /* Grain Overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after {
+            transform: translateX(0);
+        }
+        
+        /* Hero Section */
+        .hero-text {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+        }
+        
+        /* Magnetic Button */
+        .magnetic-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .magnetic-btn:hover::before {
+            transform: translateY(0);
+        }
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Card Hover Effects */
+        .experience-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .experience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Skill Bars */
+        .skill-bar {
+            position: relative;
+            height: 2px;
+            background: #ddd;
+            overflow: hidden;
+        }
+        .skill-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            transition: width 1.5s ease;
+        }
+        
+        /* Portfolio Grid */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.9);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-item img {
+            transition: transform 0.7s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Testimonial Slider */
+        .testimonial-slide {
+            opacity: 0;
+            position: absolute;
+            transition: opacity 0.5s ease;
+        }
+        .testimonial-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+        
+        /* Contact Form */
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #ddd;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group label {
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            color: var(--text-light);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:valid ~ label {
+            top: -0.5rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: var(--accent);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 10000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        .admin-panel.open {
+            right: 0;
+        }
+        .admin-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10001;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .admin-toggle:hover {
+            transform: scale(1.1);
+            background: var(--accent);
+        }
+        
+        /* Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.2s, background 0.2s;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor.hover {
+            transform: scale(2);
+            background: white;
+        }
+        
+        /* Section Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        /* Stats Counter */
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    
+    <!-- Admin Toggle -->
+    <div class="admin-toggle" onclick="toggleAdmin()">
+        <i class="fas fa-cog"></i>
+    </div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="p-6 border-b">
+            <h3 class="text-xl font-bold serif">Content Manager</h3>
+            <p class="text-sm text-gray-500 mt-1">Edit your website content</p>
+        </div>
+        <div class="p-6 space-y-6">
+            <div>
+                <label class="block text-sm font-medium mb-2">Hero Headline</label>
+                <input type="text" id="editHeroTitle" class="w-full p-2 border rounded" value="Digital Strategist & Marketing Professional">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">About Text</label>
+                <textarea id="editAbout" rows="4" class="w-full p-2 border rounded">A highly motivated and results-driven professional...</textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Email</label>
+                <input type="email" id="editEmail" class="w-full p-2 border rounded" value="oc.samuel001@gmail.com">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Phone</label>
+                <input type="text" id="editPhone" class="w-full p-2 border rounded" value="+234 813 966 2672">
+            </div>
+            <button onclick="saveChanges()" class="w-full py-3 bg-black text-white rounded hover:bg-gray-800 transition">Save Changes</button>
+            <button onclick="exportData()" class="w-full py-3 border border-black rounded hover:bg-gray-100 transition">Export Data</button>
+            <div class="pt-4 border-t">
+                <p class="text-xs text-gray-500 mb-2">Add New Section</p>
+                <select id="newSectionType" class="w-full p-2 border rounded mb-2">
+                    <option value="experience">Experience</option>
+                    <option value="project">Project</option>
+                    <option value="skill">Skill</option>
+                </select>
+                <button onclick="addNewSection()" class="w-full py-2 bg-gray-100 rounded hover:bg-gray-200 transition text-sm">Add Section</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold serif tracking-tight">CSO.</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-sm uppercase tracking-widest">About</a>
+                <a href="#experience" class="nav-link text-sm uppercase tracking-widest">Experience</a>
+                <a href="#portfolio" class="nav-link text-sm uppercase tracking-widest">Portfolio</a>
+                <a href="#skills" class="nav-link text-sm uppercase tracking-widest">Skills</a>
+                <a href="#contact" class="nav-link text-sm uppercase tracking-widest">Contact</a>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t" id="mobileMenu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-sm uppercase tracking-widest">About</a>
+                <a href="#experience" class="block text-sm uppercase tracking-widest">Experience</a>
+                <a href="#portfolio" class="block text-sm uppercase tracking-widest">Portfolio</a>
+                <a href="#skills" class="block text-sm uppercase tracking-widest">Skills</a>
+                <a href="#contact" class="block text-sm uppercase tracking-widest">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-amber-100 to-transparent rounded-full blur-3xl opacity-60"></div>
+            <div class="absolute bottom-20 left-20 w-72 h-72 bg-gradient-to-tr from-gray-200 to-transparent rounded-full blur-3xl opacity-40"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="overflow-hidden">
+                    <p class="text-sm uppercase tracking-[0.3em] text-gray-500 mb-4 reveal">Welcome to my portfolio</p>
+                </div>
+                <h1 class="hero-text serif font-bold leading-tight reveal" id="heroTitle">
+                    Chinedu Samuel<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-400">Obilonu</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-lg leading-relaxed reveal" id="heroSubtitle">
+                    Digital Strategist & Marketing Professional driving measurable growth across the digital landscape
+                </p>
+                <div class="flex gap-4 reveal">
+                    <a href="#contact" class="magnetic-btn">
+                        <span>Let's Talk</span>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 border border-gray-300 hover:border-black transition">
+                        View Work
+                    </a>
+                </div>
+                <div class="flex gap-6 pt-4 reveal">
+                    <a href="https://linkedin.com/in/chinedu-samuel-obilonu-3640431b0/" target="_blank" class="text-2xl hover:text-amber-600 transition">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:oc.samuel001@gmail.com" class="text-2xl hover:text-amber-600 transition">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+2348139662672" class="text-2xl hover:text-amber-600 transition">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="relative reveal">
+                <div class="relative z-10">
+                    <img src="/mnt/kimi/upload/Sammy 29.png" alt="Chinedu Samuel Obilonu" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl object-cover aspect-[3/4]" id="heroImage">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-amber-400 rounded-2xl z-0"></div>
+                <div class="absolute -top-6 -left-6 w-24 h-24 bg-amber-400 rounded-full opacity-20 z-0"></div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="stat-number serif" data-target="8">0</div>
+                    <p class="text-gray-500 uppercase tracking-widest text-sm mt-2">Years Experience</p>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number serif" data-target="50">0</div>
+                    <p class="text-gray-500 uppercase tracking-widest text-sm mt-2">Projects Completed</p>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number serif" data-target="30">0</div>
+                    <p class="text-gray-500 uppercase tracking-widest text-sm mt-2">% Avg. Sales Increase</p>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number serif" data-target="100">0</div>
+                    <p class="text-gray-500 uppercase tracking-widest text-sm mt-2">% Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-4 reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">About Me</p>
+                    <h2 class="text-4xl md:text-5xl serif font-bold leading-tight">
+                        Crafting Digital Excellence
+                    </h2>
+                </div>
+                <div class="md:col-span-8 space-y-6 reveal">
+                    <p class="text-lg text-gray-600 leading-relaxed" id="aboutText">
+                        A highly motivated, adaptable, and results-driven professional with strong interpersonal and analytical skills. I possess extensive experience across the digital landscape, including strategic campaign execution, content curation, affiliate management, and customer engagement.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        My passion lies in driving growth, optimizing performance, and utilizing data to build effective digital narratives. As a digital strategist, I've consistently delivered outstanding, ROI-focused campaigns that drive brand success. My background in content allows me to weave captivating narratives while ensuring every action is aligned with conversion goals.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 pt-6">
+                        <div class="border-l-2 border-amber-400 pl-4">
+                            <h4 class="font-bold mb-2">Digital Marketing</h4>
+                            <p class="text-sm text-gray-500">Strategic campaign execution & ROI optimization</p>
+                        </div>
+                        <div class="border-l-2 border-amber-400 pl-4">
+                            <h4 class="font-bold mb-2">Content Creation</h4>
+                            <p class="text-sm text-gray-500">Compelling narratives & brand storytelling</p>
+                        </div>
+                        <div class="border-l-2 border-amber-400 pl-4">
+                            <h4 class="font-bold mb-2">Affiliate Management</h4>
+                            <p class="text-sm text-gray-500">Partnership growth & performance tracking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Career Path</p>
+                <h2 class="text-4xl md:text-5xl serif font-bold">Professional Experience</h2>
+            </div>
+            
+            <div class="relative" id="experienceContainer">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <!-- 1Win Gaming -->
+                <div class="experience-item mb-16 reveal" data-company="1win">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right md:pr-12">
+                            <span class="text-amber-600 font-semibold">Nov 2024 - Present</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Affiliate/Hunt Manager</h3>
+                            <p class="text-gray-500">1Win Gaming Company, Lagos</p>
+                        </div>
+                        <div class="md:pl-12 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Managed and expanded affiliate partnerships, negotiating deals for optimal ROI</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Recruited and onboarded new affiliates with marketing resources</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Monitored performance through analytics and KPIs</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Surebet247 - Event Sponsorship -->
+                <div class="experience-item mb-16 reveal" data-company="surebet247">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:pr-12 md:order-2">
+                            <span class="text-amber-600 font-semibold">Mar 2024 - Feb 2025</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Event Sponsorship & Customer Engagement Manager</h3>
+                            <p class="text-gray-500">Surebet247, Lagos</p>
+                        </div>
+                        <div class="md:pl-12 md:text-right md:order-1 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Identified and secured sponsorships driving brand awareness and FTDs</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Organized and analyzed live and digital events for maximum conversion</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Implemented VIP engagement and post-event campaigns</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Surebet247 - Influencer Manager -->
+                <div class="experience-item mb-16 reveal">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right md:pr-12">
+                            <span class="text-amber-600 font-semibold">Jan 2023 - Mar 2024</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Influencer Manager</h3>
+                            <p class="text-gray-500">Surebet247, Lagos</p>
+                        </div>
+                        <div class="md:pl-12 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Identified and recruited influencers aligned with brand goals</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Created and executed influencer marketing campaigns</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Measured campaign effectiveness and reported to stakeholders</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MyNursera -->
+                <div class="experience-item mb-16 reveal">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:pr-12 md:order-2">
+                            <span class="text-amber-600 font-semibold">Oct 2023 - Nov 2024</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Social Media/Recruitment Coordinator</h3>
+                            <p class="text-gray-500">MyNursera, Canada (Remote)</p>
+                        </div>
+                        <div class="md:pl-12 md:text-right md:order-1 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Sourced and recruited qualified nursing staff for partner hospitals</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Managed social media campaigns and email marketing</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Created optimized recruitment content and tracked pipelines</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bunny Agency -->
+                <div class="experience-item mb-16 reveal">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right md:pr-12">
+                            <span class="text-amber-600 font-semibold">Nov 2022 - Oct 2024</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Research & Chat Manager</h3>
+                            <p class="text-gray-500">Bunny Agency LLC, USA (Remote)</p>
+                        </div>
+                        <div class="md:pl-12 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Researched viral short-form content across TikTok and Instagram</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Created detailed content guidelines and briefs for creators</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                    <span>Monitored performance data and conducted A/B testing</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LSA Homes -->
+                <div class="experience-item reveal">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:pr-12 md:order-2">
+                            <span class="text-amber-600 font-semibold">Apr 2023 - Jul 2023</span>
+                            <h3 class="text-2xl font-bold serif mt-2">Digital Marketing Executive</h3>
+                            <p class="text-gray-500">LSA Homes, Lagos</p>
+                        </div>
+                        <div class="md:pl-12 md:text-right md:order-1 experience-card bg-gray-50 p-6 rounded-xl">
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Developed content marketing strategies for target audience</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Managed PPC campaigns and SEO optimization</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                                <li class="flex items-start gap-2 md:flex-row-reverse">
+                                    <span>Tracked campaign performance and identified improvements</span>
+                                    <i class="fas fa-check text-amber-600 mt-1"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Expertise</p>
+                    <h2 class="text-4xl md:text-5xl serif font-bold mb-8">Digital & Strategic Skills</h2>
+                    <p class="text-gray-600 mb-8">
+                        My expertise spans the high-impact realms of strategic digital marketing, data-driven content creation, and successful social and affiliate management.
+                    </p>
+                    
+                    <div class="space-y-6" id="skillsContainer">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Digital Marketing Strategy</span>
+                                <span class="text-amber-600">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Content Creation & Curation</span>
+                                <span class="text-amber-600">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Social Media Management</span>
+                                <span class="text-amber-600">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Affiliate & Influencer Management</span>
+                                <span class="text-amber-600">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Data Analysis & SEO</span>
+                                <span class="text-amber-600">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-bullseye text-3xl text-amber-600 mb-4"></i>
+                        <h4 class="font-bold mb-2">Strategic Planning</h4>
+                        <p class="text-sm text-gray-500">ROI-focused campaign development</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition mt-8">
+                        <i class="fas fa-chart-line text-3xl text-amber-600 mb-4"></i>
+                        <h4 class="font-bold mb-2">Data Analysis</h4>
+                        <p class="text-sm text-gray-500">Performance optimization & insights</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-users text-3xl text-amber-600 mb-4"></i>
+                        <h4 class="font-bold mb-2">CRM & Retention</h4>
+                        <p class="text-sm text-gray-500">Customer experience management</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition mt-8">
+                        <i class="fas fa-paint-brush text-3xl text-amber-600 mb-4"></i>
+                        <h4 class="font-bold mb-2">UX/CX Design</h4>
+                        <p class="text-sm text-gray-500">User-centered design thinking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Selected Works</p>
+                    <h2 class="text-4xl md:text-5xl serif font-bold">Case Studies</h2>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <button onclick="filterPortfolio('all')" class="px-4 py-2 rounded-full bg-black text-white text-sm">All</button>
+                    <button onclick="filterPortfolio('marketing')" class="px-4 py-2 rounded-full border text-sm hover:bg-black hover:text-white transition">Marketing</button>
+                    <button onclick="filterPortfolio('ecommerce')" class="px-4 py-2 rounded-full border text-sm hover:bg-black hover:text-white transition">E-Commerce</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+                <!-- Case Study 1: E-Commerce CRO -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="ecommerce">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Alabamart Project" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">E-Commerce</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Alabamart CRO</h3>
+                        <p class="text-sm opacity-80 mb-4">30% sales surge through UX transformation</p>
+                        <button onclick="openCaseStudy('alabamart')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+
+                <!-- Case Study 2: Fressia Campaign -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Fressia Campaign" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">Brand Campaign</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Fressia Millionaire Coin Hunt</h3>
+                        <p class="text-sm opacity-80 mb-4">Gamified digital campaign with massive engagement</p>
+                        <button onclick="openCaseStudy('fressia')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+
+                <!-- Case Study 3: Noela500 -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Noela500 Holidays" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">Travel & Tourism</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Noela500 Holidays</h3>
+                        <p class="text-sm opacity-80 mb-4">25% increase in inquiries through targeted campaigns</p>
+                        <button onclick="openCaseStudy('noela500')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+
+                <!-- Case Study 4: Email Marketing -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Email Campaign" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">Email Marketing</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Fressia Face Campaign</h3>
+                        <p class="text-sm opacity-80 mb-4">43% open rate, 310 total clicks</p>
+                        <button onclick="openCaseStudy('email')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+
+                <!-- Case Study 5: Surebet247 -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="marketing">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80" alt="Event Sponsorship" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">Event Management</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Surebet247 Events</h3>
+                        <p class="text-sm opacity-80 mb-4">Live and digital event optimization</p>
+                        <button onclick="openCaseStudy('surebet')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+
+                <!-- Case Study 6: Content Strategy -->
+                <div class="portfolio-item rounded-xl overflow-hidden aspect-[4/5] reveal" data-category="ecommerce">
+                    <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80" alt="Content Strategy" class="w-full h-full object-cover">
+                    <div class="portfolio-overlay text-white">
+                        <span class="text-amber-400 text-sm uppercase tracking-widest mb-2">Content Strategy</span>
+                        <h3 class="text-2xl serif font-bold mb-2">Bunny Agency</h3>
+                        <p class="text-sm opacity-80 mb-4">Viral content research & optimization</p>
+                        <button onclick="openCaseStudy('bunny')" class="text-sm underline">View Case Study</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.4\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sm uppercase tracking-[0.3em] text-amber-400 mb-4">Testimonials</p>
+                <h2 class="text-4xl serif font-bold">What People Say</h2>
+            </div>
+            
+            <div class="relative h-64" id="testimonialSlider">
+                <div class="testimonial-slide active text-center">
+                    <i class="fas fa-quote-left text-4xl text-amber-400 mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 serif italic">
+                        "Chinedu's strategic approach to digital marketing transformed our online presence. His ability to drive measurable results is unmatched."
+                    </p>
+                    <div>
+                        <p class="font-bold">Marketing Director</p>
+                        <p class="text-gray-400 text-sm">1Win Gaming Company</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide text-center">
+                    <i class="fas fa-quote-left text-4xl text-amber-400 mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 serif italic">
+                        "His expertise in affiliate management helped us scale our partnerships significantly. A true professional in every sense."
+                    </p>
+                    <div>
+                        <p class="font-bold">Brand Manager</p>
+                        <p class="text-gray-400 text-sm">Surebet247</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide text-center">
+                    <i class="fas fa-quote-left text-4xl text-amber-400 mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed mb-8 serif italic">
+                        "The Fressia campaign exceeded all expectations. Chinedu's creativity and attention to detail delivered outstanding results."
+                    </p>
+                    <div>
+                        <p class="font-bold">Product Manager</p>
+                        <p class="text-gray-400 text-sm">Daraju Industries</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-center gap-3 mt-8">
+                <button onclick="changeTestimonial(0)" class="w-3 h-3 rounded-full bg-amber-400 transition" id="dot0"></button>
+                <button onclick="changeTestimonial(1)" class="w-3 h-3 rounded-full bg-gray-600 transition" id="dot1"></button>
+                <button onclick="changeTestimonial(2)" class="w-3 h-3 rounded-full bg-gray-600 transition" id="dot2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Background</p>
+                    <h2 class="text-4xl serif font-bold mb-8">Education</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-amber-400 pl-6">
+                            <span class="text-sm text-gray-500">2017 - 2020</span>
+                            <h4 class="text-xl font-bold mt-1">Higher National Diploma - Civil Engineering</h4>
+                            <p class="text-gray-600">Yaba College of Technology, Lagos</p>
+                        </div>
+                        <div class="border-l-2 border-amber-400 pl-6">
+                            <span class="text-sm text-gray-500">2014 - 2016</span>
+                            <h4 class="text-xl font-bold mt-1">Ordinary National Diploma - Civil Engineering</h4>
+                            <p class="text-gray-600">Yaba College of Technology, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Continuous Learning</p>
+                    <h2 class="text-4xl serif font-bold mb-8">Certifications</h2>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Fundamentals of Digital Marketing</h4>
+                                <p class="text-sm text-gray-500">Google Digital Skills For Africa, 2022</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
+                                <i class="fas fa-inbox"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Content Marketing Certification</h4>
+                                <p class="text-sm text-gray-500">HubSpot Academy, 2021</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Social Media Certification</h4>
+                                <p class="text-sm text-gray-500">Hootsuite Academy, 2021</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-lg shadow hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Web Designer Certification</h4>
+                                <p class="text-sm text-gray-500">Google Marketing Platform, 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <p class="text-sm uppercase tracking-[0.3em] text-amber-600 mb-4">Get In Touch</p>
+                    <h2 class="text-4xl md:text-5xl serif font-bold mb-8">Let's Work Together</h2>
+                    <p class="text-gray-600 mb-8 text-lg">
+                        Ready to drive growth for your brand? Let's discuss how we can create impactful digital strategies together.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <a href="mailto:oc.samuel001@gmail.com" class="font-semibold hover:text-amber-600 transition" id="contactEmail">oc.samuel001@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Phone</p>
+                                <a href="tel:+2348139662672" class="font-semibold hover:text-amber-600 transition" id="contactPhone">+234 813 966 2672</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Location</p>
+                                <p class="font-semibold">Lagos, Nigeria</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">LinkedIn</p>
+                                <a href="https://linkedin.com/in/chinedu-samuel-obilonu-3640431b0/" target="_blank" class="font-semibold hover:text-amber-600 transition">Chinedu Obilonu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl">
+                        <div class="form-group">
+                            <input type="text" id="name" required>
+                            <label>Your Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required>
+                            <label>Your Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" required>
+                            <label>Subject</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label>Your Message</label>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-black text-white rounded-lg hover:bg-amber-600 transition font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-2xl font-bold serif">CSO.</span>
+                <p class="text-gray-400 text-sm mt-2">Digital Strategist & Marketing Professional</p>
+            </div>
+            <div class="flex gap-6 text-sm text-gray-400">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+            <div class="mt-4 md:mt-0 text-sm text-gray-400">
+                © 2025 Chinedu Samuel Obilonu. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Modal -->
+    <div id="caseStudyModal" class="fixed inset-0 bg-black/90 z-[9999] hidden overflow-y-auto">
+        <div class="min-h-screen px-6 py-12 flex items-center justify-center">
+            <div class="bg-white max-w-4xl w-full rounded-2xl overflow-hidden relative">
+                <button onclick="closeCaseStudy()" class="absolute top-4 right-4 w-10 h-10 bg-black text-white rounded-full flex items-center justify-center hover:bg-amber-600 transition z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="caseStudyContent" class="p-8 md:p-12">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            cursor.style.left = cursorX - 10 + 'px';
+            cursor.style.top = cursorY - 10 + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        
+        // Cursor hover effect
+        document.querySelectorAll('a, button, .portfolio-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+        
+        // Reveal animations
+        gsap.utils.toArray('.reveal').forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+        
+        // Stats counter animation
+        gsap.utils.toArray('.stat-number').forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            gsap.to(stat, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: stat,
+                    start: "top 80%"
+                }
+            });
+        });
+        
+        // Skill bars animation
+        gsap.utils.toArray('.skill-progress').forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            gsap.to(bar, {
+                width: width + '%',
+                duration: 1.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 80%"
+                }
+            });
+        });
+        
+        // Navigation background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+        const dots = [document.getElementById('dot0'), document.getElementById('dot1'), document.getElementById('dot2')];
+        
+        function changeTestimonial(index) {
+            testimonials[currentTestimonial].classList.remove('active');
+            dots[currentTestimonial].classList.remove('bg-amber-400');
+            dots[currentTestimonial].classList.add('bg-gray-600');
+            
+            currentTestimonial = index;
+            
+            testimonials[currentTestimonial].classList.add('active');
+            dots[currentTestimonial].classList.remove('bg-gray-600');
+            dots[currentTestimonial].classList.add('bg-amber-400');
+        }
+        
+        // Auto-advance testimonials
+        setInterval(() => {
+            changeTestimonial((currentTestimonial + 1) % testimonials.length);
+        }, 5000);
+        
+        // Portfolio Filter
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    gsap.to(item, { opacity: 1, scale: 1, duration: 0.3 });
+                    item.style.display = 'block';
+                } else {
+                    gsap.to(item, { opacity: 0, scale: 0.8, duration: 0.3, onComplete: () => {
+                        item.style.display = 'none';
+                    }});
+                }
+            });
+        }
+        
+        // Case Study Modal
+        const caseStudies = {
+            alabamart: {
+                title: "E-Commerce Conversion Rate Optimization",
+                client: "Alabamart / Bluegemmall",
+                challenge: "An online store required a significant increase in sales and digital engagement; PPC traffic was not converting efficiently due to poor user experience.",
+                strategy: [
+                    "UX/CX Redesign: Introduced a contemporary website design optimized for seamless User Experience and faster load times",
+                    "CRO Content: Crafted compelling digital content, including product showcases and social proof (customer reviews)",
+                    "Search Alignment: Ensured the structure was optimized for search engines (SEM/SEO) to complement paid traffic quality"
+                ],
+                result: "Within three months, the store witnessed a remarkable 30% surge in online sales and customer interactions.",
+                takeaway: "Demonstrates ability to optimize the Landing Page Experience—a critical component of Google Ads Quality Score and overall conversion rate."
+            },
+            fressia: {
+                title: "Innovative Strategy & Brand Engagement",
+                client: "Fressia - Daraju Industries",
+                challenge: "The brand required a high-impact, disruptive campaign to generate mass market excitement, drive product interest, and significantly boost brand engagement.",
+                strategy: [
+                    "Developed an integrated, gamified digital campaign using online clues and social media teasers",
+                    "Created targeted digital promotion to build anticipation",
+                    "Seamlessly drove participation from digital space to physical event, maximizing cross-channel engagement"
+                ],
+                result: "Successfully generated mass market participation, resulting in significant viral buzz and substantial organic media coverage. Dramatically boosted brand visibility without relying solely on paid channels.",
+                takeaway: "Proven ability to blend Integrated Digital Strategy with large-scale event management."
+            },
+            noela500: {
+                title: "Traffic Generation & Audience Engagement",
+                client: "Noela500 Holidays",
+                challenge: "Increase bookings and inquiries for featured holiday destinations through digital channels.",
+                strategy: [
+                    "Managed social media accounts focusing on high-intent destinations",
+                    "Leveraged social platforms to drive direct website traffic and inquiries",
+                    "Created compelling visual content showcasing travel experiences"
+                ],
+                result: "The campaign led to a 25% increase in inquiries and bookings for the featured destinations.",
+                takeaway: "Effective audience targeting and platform-specific content strategy drives measurable results in the travel sector."
+            },
+            email: {
+                title: "Email & Direct Marketing Campaign",
+                client: "Fressia - Be A Fressia Face",
+                challenge: "Drive specific call-to-action participation through email marketing with high click-through rates.",
+                strategy: [
+                    "Executed direct digital marketing with compelling subject lines",
+                    "Aimed for high CTR to maximize traffic volume",
+                    "Segmented audience for personalized messaging"
+                ],
+                result: "43% Open Rate and 310 Total Clicks achieved on the campaign.",
+                takeaway: "Proficiency in audience segmentation, direct response marketing, and achieving high engagement metrics."
+            },
+            surebet: {
+                title: "Event Sponsorship & Customer Engagement",
+                client: "Surebet247",
+                challenge: "Enhance fan interaction and improve customer retention through live and digital events.",
+                strategy: [
+                    "Organized, managed, and analyzed live and digital events",
+                    "Collected and analyzed consumer data to refine engagement strategies",
+                    "Implemented VIP engagement and post-event campaigns"
+                ],
+                result: "Significant improvement in customer retention and brand loyalty metrics.",
+                takeaway: "Data-driven event management creates lasting customer relationships."
+            },
+            bunny: {
+                title: "Content Optimization & Viral Research",
+                client: "Bunny Agency LLC",
+                challenge: "Optimize content outcomes and fan acquisition through trend analysis.",
+                strategy: [
+                    "Conducted A/B testing and reported insights",
+                    "Researched and analyzed viral trends across TikTok and Instagram",
+                    "Created detailed content guidelines for creators"
+                ],
+                result: "Improved content performance and increased fan acquisition rates.",
+                takeaway: "Data-backed content strategy is essential for growth in the creator economy."
+            }
+        };
+        
+        function openCaseStudy(id) {
+            const study = caseStudies[id];
+            const content = document.getElementById('caseStudyContent');
+            content.innerHTML = `
+                <span class="text-amber-600 text-sm uppercase tracking-widest">Case Study</span>
+                <h2 class="text-3xl md:text-4xl serif font-bold mt-2 mb-6">${study.title}</h2>
+                <p class="text-gray-500 mb-8">Client: ${study.client}</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Challenge</h4>
+                        <p class="text-gray-600">${study.challenge}</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Strategy</h4>
+                        <ul class="space-y-2">
+                            ${study.strategy.map(s => `<li class="flex items-start gap-2 text-gray-600"><i class="fas fa-arrow-right text-amber-600 mt-1"></i><span>${s}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-xl">
+                        <h4 class="font-bold text-lg mb-2 text-amber-800">Key Result</h4>
+                        <p class="text-amber-900">${study.result}</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Takeaway</h4>
+                        <p class="text-gray-600 italic">${study.takeaway}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('caseStudyModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeCaseStudy() {
+            document.getElementById('caseStudyModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Admin Panel Functions
+        function toggleAdmin() {
+            document.getElementById('adminPanel').classList.toggle('open');
+        }
+        
+        function saveChanges() {
+            // Update content based on admin inputs
+            const heroTitle = document.getElementById('editHeroTitle').value;
+            const aboutText = document.getElementById('editAbout').value;
+            const email = document.getElementById('editEmail').value;
+            const phone = document.getElementById('editPhone').value;
+            
+            document.getElementById('heroSubtitle').textContent = heroTitle;
+            document.getElementById('aboutText').textContent = aboutText;
+            document.getElementById('contactEmail').textContent = email;
+            document.getElementById('contactEmail').href = 'mailto:' + email;
+            document.getElementById('contactPhone').textContent = phone;
+            document.getElementById('contactPhone').href = 'tel:' + phone.replace(/\s/g, '');
+            
+            // Save to localStorage
+            localStorage.setItem('portfolioData', JSON.stringify({
+                heroTitle, aboutText, email, phone
+            }));
+            
+            alert('Changes saved successfully!');
+            toggleAdmin();
+        }
+        
+        function exportData() {
+            const data = {
+                hero: document.getElementById('heroSubtitle').textContent,
+                about: document.getElementById('aboutText').textContent,
+                email: document.getElementById('contactEmail').textContent,
+                phone: document.getElementById('contactPhone').textContent,
+                timestamp: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'portfolio-data.json';
+            a.click();
+        }
+        
+        function addNewSection() {
+            const type = document.getElementById('newSectionType').value;
+            alert(`Add new ${type} section functionality would open a form here. This would dynamically add new content blocks to the page.`);
+        }
+        
+        // Load saved data
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('portfolioData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('editHeroTitle').value = data.heroTitle || '';
+                document.getElementById('editAbout').value = data.aboutText || '';
+                document.getElementById('editEmail').value = data.email || '';
+                document.getElementById('editPhone').value = data.phone || '';
+            }
+        });
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            e.target.reset();
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Parallax effect for hero image
+        gsap.to("#heroImage", {
+            yPercent: 20,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#heroImage",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
